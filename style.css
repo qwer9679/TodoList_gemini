@@ -1,0 +1,150 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Align to top */
+    min-height: 100vh;
+    color: #333;
+}
+
+.container {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    margin-top: 50px; /* Add some space from the top */
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+}
+
+h1 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-size: 2em;
+}
+
+.input-section {
+    display: flex;
+    flex-direction: column; /* Stack inputs vertically */
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+#todo-title-input,
+#todo-details-input {
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+#todo-details-input {
+    min-height: 80px; /* Give it some height */
+    resize: vertical; /* Allow vertical resizing */
+}
+
+#todo-input:focus, /* For compatibility if input name isn't changed in JS */
+#todo-title-input:focus,
+#todo-details-input:focus {
+    border-color: #3498db;
+}
+
+#add-button {
+    padding: 12px 20px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+}
+
+#add-button:hover {
+    background-color: #2980b9;
+}
+
+#todo-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: left;
+}
+
+#todo-list li {
+    background-color: #ecf0f1;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column; /* Stack title and buttons */
+    gap: 8px;
+}
+
+.todo-item-header { /* New container for title and buttons */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.todo-item-header span { /* Title span */
+    flex-grow: 1;
+    margin-right: 10px;
+    font-weight: bold; /* Make title stand out */
+}
+
+.item-actions { /* Container for view/delete buttons */
+    display: flex;
+    gap: 8px;
+}
+
+.view-details-button, /* New button */
+.delete-button {
+    border: none;
+    border-radius: 4px;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: background-color 0.3s ease;
+}
+
+.view-details-button {
+    background-color: #3498db;
+    color: white;
+}
+
+.view-details-button:hover {
+    background-color: #2980b9;
+}
+
+.delete-button {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.delete-button:hover {
+    background-color: #c0392b;
+}
+
+.todo-details { /* Styling for the hidden details section */
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #dfe6e9; /* Slightly different background */
+    border-radius: 5px;
+    font-size: 0.95em;
+    color: #555;
+    border-top: 1px dashed #bdc3c7; /* Separator */
+    display: none; /* Hidden by default */
+    word-break: break-word; /* Ensure long words break */
+}
+
+.todo-details.visible {
+    display: block; /* Show when visible class is added */
+}
